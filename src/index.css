@@ -1,0 +1,81 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+h1 {
+  text-align: center;
+}
+
+.politicians-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+  background-color: #f4f7f6;
+}
+
+.politician-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  width: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.politician-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card-image-wrapper {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+
+.politician-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.4s ease;
+}
+
+.politician-card:hover .politician-image {
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: 20px;
+  text-align: center;
+  flex-grow: 1;
+}
+
+.politician-name {
+  font-size: 1.5em;
+  color: #333;
+  margin: 0 0 5px 0;
+}
+
+.politician-position {
+  font-size: 1em;
+  color: #666;
+  margin: 0 0 15px 0;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Biografia */
+.politician-biography {
+  font-size: 0.9em;
+  color: #555;
+  line-height: 1.6;
+  text-align: justify;
+}

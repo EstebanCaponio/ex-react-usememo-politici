@@ -1,4 +1,20 @@
-import { useEffect, useMemo, useState } from "react"
+import React, { useEffect, useMemo, useState } from "react"
+
+const PoliticianCard = React.memo(({ name, image, position, biography }) => {
+  console.log('card')
+  return (
+    <div className="politician-card">
+      <div className="card-image-wrapper">
+        <img src={image} alt={name} className="politician-image" />
+      </div>
+      <div className="card-content">
+        <h3 className="politician-name">{name}</h3>
+        <h5 className="politician-position">{position}</h5>
+        <p className="politician-biography">{biography}</p>
+      </div>
+    </div>
+  )
+});
 
 function App() {
 
@@ -34,16 +50,7 @@ function App() {
 
       <div className="politicians-container">
         {filterPolitics.map(p => (
-          <div key={p.id} className="politician-card">
-            <div className="card-image-wrapper">
-              <img src={p.image} alt={p.name} className="politician-image" />
-            </div>
-            <div className="card-content">
-              <h3 className="politician-name">{p.name}</h3>
-              <h5 className="politician-position">{p.position}</h5>
-              <p className="politician-biography">{p.biography}</p>
-            </div>
-          </div>
+          <PoliticianCard key={p.id} {...p} />
         ))}
       </div>
     </>
